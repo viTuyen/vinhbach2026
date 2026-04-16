@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\Category;
+use App\Support\CartSession;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +22,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        View::composer('layouts.shop', function ($view): void {
+            $view->with('cartCount', CartSession::count());
+            $view->with('footerCategories', Category::query()->orderBy('name')->get());
+        });
     }
 }
